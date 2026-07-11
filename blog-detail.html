@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="A practical guide to designing transparent, controllable, and trustworthy AI product experiences—from clear system status to useful human overrides.">
+  <meta name="keywords" content="AI interface design, trustworthy AI, UX design, artificial intelligence, product design, explainable AI">
+  <meta name="author" content="Maya Chen">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://signalandcraft.com/articles/designing-ai-interfaces-people-can-actually-trust">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Signal &amp; Craft">
+  <meta property="og:title" content="Designing AI Interfaces People Can Actually Trust">
+  <meta property="og:description" content="The strongest AI products do more than produce impressive outputs. They help people understand, question, and control what the system is doing.">
+  <meta property="og:url" content="https://signalandcraft.com/articles/designing-ai-interfaces-people-can-actually-trust">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=85">
+  <meta property="og:image:alt" content="A luminous abstract portrait representing human and artificial intelligence collaboration">
+  <meta property="article:published_time" content="2026-06-18T08:00:00+07:00">
+  <meta property="article:modified_time" content="2026-06-24T10:30:00+07:00">
+  <meta property="article:author" content="Maya Chen">
+  <meta property="article:section" content="UX/UI">
+  <meta property="article:tag" content="AI Design">
+  <meta property="article:tag" content="Trust">
+  <meta property="article:tag" content="Product UX">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Designing AI Interfaces People Can Actually Trust">
+  <meta name="twitter:description" content="A concise guide to making AI products transparent, controllable, and easier to trust.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1600&amp;q=85">
+
+  <title>Designing AI Interfaces People Can Actually Trust — Signal &amp; Craft</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind = {
+      config: {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'sans-serif'] },
+            colors: {
+              ink: '#0f172a',
+              mist: '#f6f8fb',
+              signal: {
+                50: '#ecfeff',
+                100: '#cffafe',
+                500: '#06b6d4',
+                600: '#0891b2',
+                700: '#0e7490'
+              }
+            },
+            boxShadow: {
+              soft: '0 18px 50px -28px rgba(15, 23, 42, .24)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="script.js" defer></script>
+  <style>
+    html { font-family: Inter, sans-serif; }
+    body { text-rendering: optimizeLegibility; }
+    .article-content { color: #334155; font-size: 1rem; line-height: 1.75; }
+    .dark .article-content { color: #cbd5e1; }
+    .article-content > * + * { margin-top: 1rem; }
+    .article-content h2 { color: #0f172a; font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 750; letter-spacing: -0.035em; line-height: 1.25; margin-top: 2.5rem; scroll-margin-top: 7.5rem; }
+    .article-content h3 { color: #0f172a; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; margin-top: 1.75rem; scroll-margin-top: 7.5rem; }
+    .dark .article-content h2, .dark .article-content h3 { color: #f8fafc; }
+    .article-content a { color: #0e7490; font-weight: 600; text-decoration: underline; text-decoration-color: #a5f3fc; text-underline-offset: .2em; }
+    .dark .article-content a { color: #67e8f9; text-decoration-color: #155e75; }
+    .article-content ul, .article-content ol { padding-left: 1.4rem; }
+    .article-content ul { list-style: disc; }
+    .article-content ol { list-style: decimal; }
+    .article-content li + li { margin-top: .7rem; }
+    .article-content li::marker { color: #0891b2; font-weight: 700; }
+    .article-content strong { color: #0f172a; font-weight: 700; }
+    .dark .article-content strong { color: #f1f5f9; }
+    .article-content code:not(pre code) { border-radius: .4rem; background: #e2e8f0; color: #0f172a; padding: .15rem .35rem; font-size: .88em; }
+    .dark .article-content code:not(pre code) { background: #334155; color: #f8fafc; }
+    .article-content pre { max-width: 100%; overflow-x: auto; border: 1px solid #334155; border-radius: 1rem; background: #0f172a; color: #e2e8f0; padding: 1.25rem; font-size: .88rem; line-height: 1.7; box-shadow: 0 18px 48px -28px rgba(15,23,42,.75); }
+    .toc-link.is-active, .toc-link[aria-current="true"] { border-color: #0891b2; color: #0e7490; font-weight: 700; }
+    .dark .toc-link.is-active, .dark .toc-link[aria-current="true"] { border-color: #22d3ee; color: #67e8f9; }
+    #site-header.is-scrolled { box-shadow: 0 10px 32px -24px rgba(15,23,42,.55); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+  </style>
+</head>
+
+<body class="overflow-x-hidden bg-white text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+  <a href="#main-content" class="sr-only z-[100] rounded-lg bg-slate-950 px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 dark:bg-cyan-300 dark:text-slate-950">Skip to article</a>
+
+  <div id="reading-progress" class="fixed left-0 top-0 z-[80] h-1 w-0 bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500" aria-hidden="true"></div>
+
+  <aside id="announcement-bar" class="relative z-50 bg-slate-950 px-12 py-2.5 text-center text-xs font-medium text-slate-200 dark:bg-cyan-300 dark:text-slate-950" aria-label="Announcement">
+    <p><span class="mr-2 inline-block rounded-full bg-cyan-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-cyan-300 dark:bg-slate-950/10 dark:text-slate-950">New</span> The 2026 AI Product Design field guide is here. <a href="blogs.html" class="font-semibold text-white underline decoration-cyan-400 underline-offset-4 dark:text-slate-950">Explore the series</a></p>
+    <button id="dismiss-announcement" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-lg leading-none text-slate-400 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-300 dark:text-slate-700 dark:hover:bg-slate-950/10 dark:hover:text-slate-950" aria-label="Dismiss announcement">&times;</button>
+  </aside>
+
+  <header id="site-header" class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl transition-all duration-300 dark:border-slate-800 dark:bg-slate-950/90">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-8">
+      <a href="index.html" class="group flex shrink-0 items-center gap-2.5" aria-label="Signal and Craft home">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-slate-950 text-xs font-extrabold tracking-tight text-white shadow-sm transition group-hover:-rotate-3 group-hover:bg-cyan-600 dark:bg-cyan-300 dark:text-slate-950">S&amp;C</span>
+        <span class="text-[1.05rem] font-extrabold tracking-[-0.04em] text-slate-950 dark:text-white">Signal<span class="text-cyan-600 dark:text-cyan-300">&amp;</span>Craft</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
+        <a href="index.html" class="text-sm font-medium text-slate-600 transition hover:text-slate-950 dark:text-slate-300 dark:hover:text-white">Home</a>
+        <a href="blogs.html" class="text-sm font-semibold text-slate-950 dark:text-white" aria-current="page">Articles</a>
+        <a href="blogs.html?category=AI" class="text-sm font-medium text-slate-600 transition hover:text-slate-950 dark:text-slate-300 dark:hover:text-white">AI</a>
+        <a href="blogs.html?category=Web+Development" class="text-sm font-medium text-slate-600 transition hover:text-slate-950 dark:text-slate-300 dark:hover:text-white">Development</a>
+        <a href="blogs.html?category=UX%2FUI" class="text-sm font-medium text-slate-600 transition hover:text-slate-950 dark:text-slate-300 dark:hover:text-white">Design</a>
+        <a href="blogs.html?category=Tutorials" class="text-sm font-medium text-slate-600 transition hover:text-slate-950 dark:text-slate-300 dark:hover:text-white">Tutorials</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" data-search-open class="inline-flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" aria-label="Open search" aria-haspopup="dialog">
+          <span aria-hidden="true" class="text-lg">⌕</span><span class="hidden xl:inline">Search</span><kbd class="hidden rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400 xl:inline dark:border-slate-700 dark:bg-slate-900">⌘K</kbd>
+        </button>
+        <button type="button" data-theme-toggle class="grid h-10 w-10 place-items-center rounded-xl text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" aria-label="Toggle dark mode">
+          <span data-theme-icon aria-hidden="true">☾</span>
+        </button>
+        <a href="#newsletter" class="hidden rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 sm:inline-flex dark:bg-cyan-300 dark:text-slate-950 dark:hover:bg-cyan-200 dark:focus:ring-offset-slate-950">Subscribe</a>
+        <button id="mobile-menu-button" type="button" class="grid h-10 w-10 place-items-center rounded-xl text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500 lg:hidden dark:text-slate-200 dark:hover:bg-slate-800" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false">
+          <span class="space-y-1.5" aria-hidden="true"><span class="block h-0.5 w-5 bg-current"></span><span class="block h-0.5 w-5 bg-current"></span><span class="block h-0.5 w-5 bg-current"></span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-5 dark:border-slate-800 dark:bg-slate-950 lg:hidden" aria-label="Mobile navigation">
+      <div class="mx-auto grid max-w-7xl gap-1">
+        <a href="index.html" class="rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Home</a>
+        <a href="blogs.html" class="rounded-xl bg-cyan-50 px-3 py-3 text-sm font-bold text-cyan-800 dark:bg-cyan-950/40 dark:text-cyan-300" aria-current="page">All articles</a>
+        <a href="blogs.html?category=AI" class="rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Artificial Intelligence</a>
+        <a href="blogs.html?category=Web+Development" class="rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Web Development</a>
+        <a href="blogs.html?category=UX%2FUI" class="rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">UX/UI Design</a>
+        <a href="#newsletter" class="mt-3 rounded-xl bg-slate-950 px-4 py-3 text-center text-sm font-bold text-white dark:bg-cyan-300 dark:text-slate-950">Subscribe free</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="mx-auto max-w-7xl px-4 pb-5 pt-5 sm:px-6 sm:pt-7 lg:px-8 lg:pt-8">
+        <nav aria-label="Breadcrumb" class="mx-auto max-w-4xl">
+          <ol class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <li><a href="index.html" class="transition hover:text-cyan-700 dark:hover:text-cyan-300">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="blogs.html" class="transition hover:text-cyan-700 dark:hover:text-cyan-300">Articles</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="blogs.html?category=UX%2FUI" class="transition hover:text-cyan-700 dark:hover:text-cyan-300">UX/UI</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="max-w-[14rem] truncate text-slate-700 dark:text-slate-200" aria-current="page">Designing AI Interfaces People Can Actually Trust</li>
+          </ol>
+        </nav>
+
+        <header class="mx-auto max-w-4xl pb-6 pt-7 text-center sm:pb-8 sm:pt-9">
+          <a href="blogs.html?category=UX%2FUI" class="inline-flex rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-violet-700 transition hover:border-violet-300 dark:border-violet-800 dark:bg-violet-950/50 dark:text-violet-300">UX/UI</a>
+          <h1 class="mx-auto mt-4 max-w-4xl text-3xl font-extrabold leading-[1.08] tracking-[-0.055em] text-slate-950 sm:text-4xl lg:text-5xl dark:text-white">Designing AI Interfaces People Can Actually Trust</h1>
+          <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-300">The strongest AI products help people understand, question, and control what the system is doing.</p>
+
+          <div class="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
+            <a href="#about-maya" class="flex items-center gap-3 text-left">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Portrait of Maya Chen, product design editor" width="48" height="48" class="h-12 w-12 rounded-full object-cover ring-2 ring-white shadow-md dark:ring-slate-800">
+              <span><span class="block text-sm font-bold text-slate-950 dark:text-white">Maya Chen</span><span class="block text-xs text-slate-500 dark:text-slate-400">Product Design Editor</span></span>
+            </a>
+            <span class="hidden h-8 w-px bg-slate-200 sm:block dark:bg-slate-700" aria-hidden="true"></span>
+            <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <time datetime="2026-06-18">Jun 18, 2026</time><span aria-hidden="true">•</span><span>Updated Jun 24</span><span aria-hidden="true">•</span><span>5 min read</span>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2 lg:hidden" aria-label="Article actions">
+            <button type="button" data-share="linkedin" data-title="Designing AI Interfaces People Can Actually Trust" class="rounded-full border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-700 dark:hover:text-cyan-300" aria-label="Share on LinkedIn">in</button>
+            <button type="button" data-share="x" data-title="Designing AI Interfaces People Can Actually Trust" class="rounded-full border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-700 dark:hover:text-cyan-300" aria-label="Share on X">X</button>
+            <button type="button" data-share="facebook" data-title="Designing AI Interfaces People Can Actually Trust" class="rounded-full border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-700 dark:hover:text-cyan-300" aria-label="Share on Facebook">f</button>
+            <button type="button" data-copy-link data-title="Designing AI Interfaces People Can Actually Trust" class="rounded-full border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-700 dark:hover:text-cyan-300">Copy link</button>
+            <button type="button" data-bookmark data-article-id="designing-trustworthy-ai-interfaces" class="rounded-full border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-violet-700 dark:hover:text-violet-300" aria-pressed="false"><span data-bookmark-label>Bookmark</span></button>
+          </div>
+        </header>
+
+        <figure class="mx-auto max-w-6xl">
+          <div class="overflow-hidden rounded-2xl bg-slate-100 shadow-soft sm:rounded-[2rem] dark:bg-slate-900">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1800&amp;q=88" alt="Abstract illuminated human profile blending with an artificial intelligence network" width="1800" height="900" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition duration-700 hover:scale-[1.015] sm:aspect-[21/9]">
+          </div>
+          <figcaption class="mt-3 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">Good AI design makes the relationship between person and system visible—not mysterious. Photo: Unsplash.</figcaption>
+        </figure>
+      </div>
+
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 pb-12 pt-4 sm:px-6 lg:grid-cols-[72px_minmax(0,760px)_minmax(220px,1fr)] lg:gap-7 lg:px-8 lg:pt-8 xl:gap-10">
+        <aside class="hidden lg:block" aria-label="Share article">
+          <div class="sticky top-28 flex flex-col items-center gap-2">
+            <span class="mb-1 text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">Share</span>
+            <button type="button" data-share="linkedin" data-title="Designing AI Interfaces People Can Actually Trust" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-600 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300" aria-label="Share on LinkedIn">in</button>
+            <button type="button" data-share="x" data-title="Designing AI Interfaces People Can Actually Trust" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-600 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300" aria-label="Share on X">X</button>
+            <button type="button" data-share="facebook" data-title="Designing AI Interfaces People Can Actually Trust" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-600 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300" aria-label="Share on Facebook">f</button>
+            <button type="button" data-copy-link data-title="Designing AI Interfaces People Can Actually Trust" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-[10px] font-bold text-slate-600 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300" aria-label="Copy article link">link</button>
+            <span class="my-1 h-px w-6 bg-slate-200 dark:bg-slate-700" aria-hidden="true"></span>
+            <button type="button" data-bookmark data-article-id="designing-trustworthy-ai-interfaces" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-base text-slate-600 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300" aria-label="Bookmark article" aria-pressed="false"><span aria-hidden="true">◇</span><span class="sr-only" data-bookmark-label>Bookmark</span></button>
+          </div>
+        </aside>
+
+        <div class="min-w-0">
+          <div class="article-content">
+            <p class="text-lg font-medium leading-8 text-slate-700 dark:text-slate-200">AI interfaces ask people to make decisions while the system itself may be uncertain. Trust grows when the product makes that uncertainty visible and gives people a clear way to respond.</p>
+            <p>It is not a visual style or a disclaimer. It is repeated evidence that the product behaves predictably, explains itself at the right moment, and leaves meaningful decisions with the user.</p>
+
+            <h2 id="why-trust">Trust starts before the first prompt</h2>
+            <p>People judge an AI product from its empty state. Before they type, help them understand three things:</p>
+            <ul>
+              <li><strong>What it does well.</strong> Show specific, task-shaped examples instead of “Ask anything.”</li>
+              <li><strong>What information it uses.</strong> Name connected sources and clarify how data is handled.</li>
+              <li><strong>What remains their responsibility.</strong> Highlight review moments for consequential work.</li>
+            </ul>
+
+            <aside class="rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-[.95rem] leading-6 text-cyan-950 dark:border-cyan-900 dark:bg-cyan-950/40 dark:text-cyan-100" aria-label="Field note">
+              <p class="!mt-0 text-xs font-extrabold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">Field note</p>
+              <p class="mt-2">“Compare these contracts and flag conflicting renewal terms” teaches scope better than “Supercharge your workflow.”</p>
+            </aside>
+
+            <h2 id="reveal-ai">Reveal the system, not the machinery</h2>
+            <p>Transparency does not mean exposing every token or model step. Show the details that change a decision: sources, dates, missing inputs, altered passages, or the assumptions behind a recommendation.</p>
+
+            <blockquote class="my-6 border-l-4 border-violet-500 pl-5 text-xl font-semibold leading-8 tracking-[-0.025em] text-slate-900 sm:text-2xl dark:text-white">
+              “People need enough context to decide whether this particular answer deserves their confidence.”
+            </blockquote>
+
+            <figure class="my-6">
+              <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="A product team reviewing interface flows together around a laptop" width="1400" height="700" loading="lazy" decoding="async" class="aspect-[16/8] w-full rounded-2xl object-cover shadow-soft">
+              <figcaption class="mt-2 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">Trust patterns deserve the same review rigor as the model output.</figcaption>
+            </figure>
+
+            <h2 id="controls">Give people meaningful control</h2>
+            <p>Control should appear at the moments that matter, without forcing users to micromanage the model.</p>
+            <ol>
+              <li><strong>Before:</strong> choose sources, audience, constraints, and automation level.</li>
+              <li><strong>During:</strong> allow cancellation and show honest progress.</li>
+              <li><strong>After:</strong> support targeted edits, comparison, undo, and escalation.</li>
+            </ol>
+
+            <aside class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[.95rem] leading-6 text-amber-950 dark:border-amber-900/80 dark:bg-amber-950/30 dark:text-amber-100" aria-label="Design caution">
+              <p class="!mt-0 text-xs font-extrabold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-300">Watch out</p>
+              <p class="mt-2">Irreversible actions—publishing, deleting, or sending—need a distinct preview and confirmation step.</p>
+            </aside>
+
+            <h2 id="communicate-limits">Communicate limits in the moment</h2>
+            <p>Place guidance beside the decision it affects. Calm, concrete copy such as “Verify names and dates before publishing” is more useful than a generic warning.</p>
+
+            <pre aria-label="HTML example for an AI answer status"><code>&lt;div role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;
+  Answer created from 6 of 8 selected sources
+&lt;/div&gt;
+&lt;p&gt;Two sources could not be accessed.&lt;/p&gt;
+&lt;button type=&quot;button&quot;&gt;Review source coverage&lt;/button&gt;</code></pre>
+
+            <p>The pattern states what happened, exposes a meaningful gap, and provides a next step without presenting the output as entirely right or useless.</p>
+
+            <h2 id="launch-checklist">A compact pre-launch review</h2>
+            <p>Test more than the ideal prompt. Include missing data, conflicting sources, timeouts, and confident-looking errors, then ask:</p>
+            <ul>
+              <li>Can someone tell when AI is involved and what it is doing?</li>
+              <li>Can they inspect the information that shaped the result?</li>
+              <li>Can they stop, revise, undo, or escalate the action?</li>
+              <li>Does the experience remain clear with a keyboard and screen reader?</li>
+            </ul>
+            <p><strong>The goal is not to hide uncertainty.</strong> It is to make uncertainty manageable while preserving human agency.</p>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5 dark:border-slate-800" aria-label="Article tags">
+            <span class="mr-1 text-xs font-extrabold uppercase tracking-widest text-slate-400">Tags</span>
+            <a href="blogs.html?tag=AI+Design" class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-cyan-100 hover:text-cyan-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-cyan-950 dark:hover:text-cyan-300">AI Design</a>
+            <a href="blogs.html?tag=Trust" class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-cyan-100 hover:text-cyan-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-cyan-950 dark:hover:text-cyan-300">Trust</a>
+            <a href="blogs.html?tag=Product+UX" class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-cyan-100 hover:text-cyan-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-cyan-950 dark:hover:text-cyan-300">Product UX</a>
+            <a href="blogs.html?tag=Accessibility" class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-cyan-100 hover:text-cyan-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-cyan-950 dark:hover:text-cyan-300">Accessibility</a>
+          </div>
+        </div>
+
+        <aside class="order-first lg:order-none" aria-label="Article navigation">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 lg:sticky lg:top-28 dark:border-slate-800 dark:bg-slate-900/70">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold text-slate-950 dark:text-white">In this article</h2>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">5 min</span>
+            </div>
+            <nav id="table-of-contents" class="mt-4" aria-label="Table of contents">
+              <ol class="space-y-1">
+                <li><a class="toc-link block border-l-2 border-slate-200 py-1.5 pl-3 text-xs leading-5 text-slate-500 transition hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-400 dark:hover:text-cyan-300" data-toc-link href="#why-trust">Trust starts before the first prompt</a></li>
+                <li><a class="toc-link block border-l-2 border-slate-200 py-1.5 pl-3 text-xs leading-5 text-slate-500 transition hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-400 dark:hover:text-cyan-300" data-toc-link href="#reveal-ai">Reveal the system</a></li>
+                <li><a class="toc-link block border-l-2 border-slate-200 py-1.5 pl-3 text-xs leading-5 text-slate-500 transition hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-400 dark:hover:text-cyan-300" data-toc-link href="#controls">Give meaningful control</a></li>
+                <li><a class="toc-link block border-l-2 border-slate-200 py-1.5 pl-3 text-xs leading-5 text-slate-500 transition hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-400 dark:hover:text-cyan-300" data-toc-link href="#communicate-limits">Communicate limits</a></li>
+                <li><a class="toc-link block border-l-2 border-slate-200 py-1.5 pl-3 text-xs leading-5 text-slate-500 transition hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-400 dark:hover:text-cyan-300" data-toc-link href="#launch-checklist">Pre-launch review</a></li>
+              </ol>
+            </nav>
+            <button type="button" data-bookmark data-article-id="designing-trustworthy-ai-interfaces" class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 transition hover:border-violet-300 hover:text-violet-700 focus:outline-none focus:ring-2 focus:ring-violet-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-violet-700 dark:hover:text-violet-300" aria-pressed="false"><span aria-hidden="true">◇</span><span data-bookmark-label>Save article</span></button>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <section class="border-y border-slate-200 bg-slate-50 py-9 dark:border-slate-800 dark:bg-slate-900/50" aria-labelledby="article-navigation-title">
+      <h2 id="article-navigation-title" class="sr-only">More articles</h2>
+      <div class="mx-auto grid max-w-5xl gap-3 px-4 sm:grid-cols-2 sm:px-6 lg:px-8">
+        <a href="blog-detail.html" class="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-cyan-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-950 dark:hover:border-cyan-900">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">← Previous article</span>
+          <span class="mt-3 block text-lg font-bold leading-7 tracking-[-0.025em] text-slate-950 group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">Why Every Design System Needs a Content Model</span>
+          <span class="mt-3 block text-xs font-medium text-slate-500 dark:text-slate-400">UX/UI · 7 min read</span>
+        </a>
+        <a href="blog-detail.html" class="group rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-1 hover:border-violet-200 hover:shadow-soft sm:text-right dark:border-slate-800 dark:bg-slate-950 dark:hover:border-violet-900">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Next article →</span>
+          <span class="mt-3 block text-lg font-bold leading-7 tracking-[-0.025em] text-slate-950 group-hover:text-violet-700 dark:text-white dark:group-hover:text-violet-300">The Quiet Shift from Chatbots to AI Workflows</span>
+          <span class="mt-3 block text-xs font-medium text-slate-500 dark:text-slate-400">Artificial Intelligence · 8 min read</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="about-maya" class="py-10 sm:py-12" aria-labelledby="author-title">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div class="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-cyan-100 blur-2xl dark:bg-cyan-900/30" aria-hidden="true"></div>
+          <div class="relative flex flex-col gap-4 sm:flex-row sm:items-start">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=240&amp;q=85" alt="Maya Chen smiling" width="80" height="80" loading="lazy" decoding="async" class="h-20 w-20 rounded-2xl object-cover shadow-md">
+            <div class="flex-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">Written by</span>
+              <h2 id="author-title" class="mt-1 text-2xl font-extrabold tracking-[-0.035em] text-slate-950 dark:text-white">Maya Chen</h2>
+              <p class="mt-3 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300">Maya is Signal &amp; Craft’s product design editor. She writes about responsible AI experiences, design systems, and the small interface decisions that shape how technology feels in daily work.</p>
+              <div class="mt-3 flex flex-wrap gap-4 text-xs font-bold">
+                <a href="blogs.html?author=Maya+Chen" class="text-cyan-700 hover:text-cyan-900 dark:text-cyan-300 dark:hover:text-cyan-200">View all articles</a>
+                <a href="#" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">LinkedIn</a>
+                <a href="#" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">X / Twitter</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-50 py-10 sm:py-12 dark:bg-slate-900/50" aria-labelledby="related-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">Keep reading</span>
+            <h2 id="related-title" class="mt-1 text-2xl font-extrabold tracking-[-0.045em] text-slate-950 sm:text-3xl dark:text-white">Related articles</h2>
+          </div>
+          <a href="blogs.html" class="hidden text-sm font-bold text-slate-600 transition hover:text-cyan-700 sm:inline dark:text-slate-300 dark:hover:text-cyan-300">Browse all →</a>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft dark:border-slate-800 dark:bg-slate-950">
+            <a href="blog-detail.html" class="block overflow-hidden"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Designer arranging interface components on a large screen" width="900" height="450" loading="lazy" decoding="async" class="aspect-[16/8] w-full object-cover transition duration-500 group-hover:scale-105"></a>
+            <div class="p-4">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">UX/UI</span>
+              <h3 class="mt-2 text-lg font-bold leading-6 tracking-[-0.025em] text-slate-950 group-hover:text-violet-700 dark:text-white dark:group-hover:text-violet-300"><a href="blog-detail.html">The Interface States Your AI Prototype Is Missing</a></h3>
+              <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">Move beyond the ideal demo with practical patterns for delays, conflicts, uncertainty, and recovery.</p>
+              <div class="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400"><span>Amelia Brooks</span><span>6 min read</span></div>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft dark:border-slate-800 dark:bg-slate-950">
+            <a href="blog-detail.html" class="block overflow-hidden"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Developer working with data and code on a laptop" width="900" height="450" loading="lazy" decoding="async" class="aspect-[16/8] w-full object-cover transition duration-500 group-hover:scale-105"></a>
+            <div class="p-4">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">AI</span>
+              <h3 class="mt-2 text-lg font-bold leading-6 tracking-[-0.025em] text-slate-950 group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300"><a href="blog-detail.html">A Practical Framework for Evaluating AI Features</a></h3>
+              <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">A scorecard for testing usefulness, reliability, cost, and risk before a feature reaches customers.</p>
+              <div class="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400"><span>Jon Bell</span><span>10 min read</span></div>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft dark:border-slate-800 dark:bg-slate-950 md:col-span-2 lg:col-span-1">
+            <a href="blog-detail.html" class="block overflow-hidden"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Product team discussing a digital workflow in a bright studio" width="900" height="450" loading="lazy" decoding="async" class="aspect-[16/8] w-full object-cover transition duration-500 group-hover:scale-105"></a>
+            <div class="p-4">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700 dark:text-blue-300">Product</span>
+              <h3 class="mt-2 text-lg font-bold leading-6 tracking-[-0.025em] text-slate-950 group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-300"><a href="blog-detail.html">When Automation Should Ask for Permission</a></h3>
+              <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">How to match confirmation, preview, and undo patterns to the consequences of an automated action.</p>
+              <div class="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400"><span>Ravi Shah</span><span>7 min read</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="py-10 sm:py-12" aria-labelledby="newsletter-title">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl bg-slate-950 px-6 py-7 text-white shadow-soft sm:px-8 sm:py-8 lg:flex lg:items-center lg:justify-between lg:gap-10 dark:border dark:border-slate-800">
+          <div class="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-violet-600/20 blur-3xl" aria-hidden="true"></div>
+          <div class="absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-cyan-500/20 blur-3xl" aria-hidden="true"></div>
+          <div class="relative max-w-xl">
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-300">The Signal Brief</span>
+            <h2 id="newsletter-title" class="mt-2 text-2xl font-extrabold tracking-[-0.045em] sm:text-3xl">One useful idea for better digital work.</h2>
+            <p class="mt-3 text-sm leading-6 text-slate-300">A concise Friday email on AI, product design, and modern web craft. No noise, unsubscribe anytime.</p>
+          </div>
+          <form data-newsletter-form class="relative mt-5 w-full max-w-md lg:mt-0" novalidate>
+            <label for="article-newsletter-email" class="sr-only">Work email address</label>
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <input id="article-newsletter-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" class="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/30">
+              <button type="submit" class="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-cyan-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-950">Subscribe free</button>
+            </div>
+            <p data-form-message data-newsletter-message class="mt-3 min-h-5 text-xs text-slate-300" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-slate-200 py-10 sm:py-12 dark:border-slate-800" aria-labelledby="comments-title">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-4">
+          <div><span class="text-xs font-extrabold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">Conversation</span><h2 id="comments-title" class="mt-1 text-2xl font-extrabold tracking-[-0.04em] text-slate-950 dark:text-white">Join the discussion <span class="text-slate-400">(1)</span></h2></div>
+          <span class="hidden text-xs text-slate-500 sm:block dark:text-slate-400">Be thoughtful. Be kind.</span>
+        </div>
+
+        <form id="comment-form" class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900/60" novalidate>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="comment-name" class="mb-2 block text-xs font-bold text-slate-700 dark:text-slate-200">Name</label><input id="comment-name" name="name" type="text" autocomplete="name" required class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white" placeholder="Your name"></div>
+            <div><label for="comment-email" class="mb-2 block text-xs font-bold text-slate-700 dark:text-slate-200">Email <span class="font-normal text-slate-400">(not published)</span></label><input id="comment-email" name="email" type="email" autocomplete="email" required class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white" placeholder="you@example.com"></div>
+          </div>
+          <div class="mt-4"><label for="comment-body" class="mb-2 block text-xs font-bold text-slate-700 dark:text-slate-200">Comment</label><textarea id="comment-body" name="comment" rows="3" required maxlength="1000" class="w-full resize-y rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm leading-6 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white" placeholder="What would you add to the trust checklist?"></textarea></div>
+          <div class="mt-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center"><p class="text-xs text-slate-500 dark:text-slate-400">Comments are stored only for this demo session.</p><button type="submit" class="rounded-xl bg-slate-950 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 dark:bg-cyan-300 dark:text-slate-950 dark:hover:bg-cyan-200 dark:focus:ring-offset-slate-950">Post comment</button></div>
+          <p id="comment-form-message" data-form-message class="mt-3 text-sm" aria-live="polite"></p>
+        </form>
+
+        <ol id="comments-list" class="mt-6 divide-y divide-slate-200 dark:divide-slate-800">
+          <li class="py-7 first:pt-0">
+            <article class="flex gap-4">
+              <div class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-violet-100 text-xs font-extrabold text-violet-700 dark:bg-violet-950 dark:text-violet-300" aria-hidden="true">AR</div>
+              <div class="min-w-0 flex-1"><div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><h3 class="text-sm font-bold text-slate-950 dark:text-white">Alex Rivera</h3><time datetime="2026-06-25" class="text-xs text-slate-400">Jun 25, 2026</time></div><p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">The point about calibrated friction is excellent. On our analytics product, adding a preview before bulk AI categorization reduced support tickets without lowering completion rates.</p><button type="button" class="mt-3 text-xs font-bold text-slate-500 transition hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-300">Reply</button></div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-slate-950 text-slate-300 dark:border-slate-800" aria-labelledby="footer-heading">
+    <h2 id="footer-heading" class="sr-only">Signal and Craft footer</h2>
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div class="max-w-sm">
+          <a href="index.html" class="inline-flex items-center gap-2.5 text-white"><span class="grid h-9 w-9 place-items-center rounded-xl bg-cyan-300 text-xs font-extrabold text-slate-950">S&amp;C</span><span class="text-lg font-extrabold tracking-[-0.04em]">Signal<span class="text-cyan-300">&amp;</span>Craft</span></a>
+          <p class="mt-5 text-sm leading-7 text-slate-400">Clear thinking for people building the next generation of digital products. Independent, practical, and thoughtfully made.</p>
+          <div class="mt-5 flex gap-2"><a href="#" class="grid h-9 w-9 place-items-center rounded-full border border-slate-700 text-xs font-bold transition hover:border-cyan-300 hover:text-cyan-300" aria-label="Signal and Craft on X">X</a><a href="#" class="grid h-9 w-9 place-items-center rounded-full border border-slate-700 text-xs font-bold transition hover:border-cyan-300 hover:text-cyan-300" aria-label="Signal and Craft on LinkedIn">in</a><a href="#" class="grid h-9 w-9 place-items-center rounded-full border border-slate-700 text-xs font-bold transition hover:border-cyan-300 hover:text-cyan-300" aria-label="Signal and Craft RSS feed">RSS</a></div>
+        </div>
+        <div><h3 class="text-xs font-extrabold uppercase tracking-[0.18em] text-white">Explore</h3><ul class="mt-5 space-y-3 text-sm"><li><a href="blogs.html" class="transition hover:text-cyan-300">Latest articles</a></li><li><a href="blogs.html?sort=popular" class="transition hover:text-cyan-300">Popular</a></li><li><a href="blogs.html?category=Tutorials" class="transition hover:text-cyan-300">Tutorials</a></li><li><a href="#newsletter" class="transition hover:text-cyan-300">Newsletter</a></li></ul></div>
+        <div><h3 class="text-xs font-extrabold uppercase tracking-[0.18em] text-white">Topics</h3><ul class="mt-5 space-y-3 text-sm"><li><a href="blogs.html?category=AI" class="transition hover:text-cyan-300">Artificial Intelligence</a></li><li><a href="blogs.html?category=Web+Development" class="transition hover:text-cyan-300">Web Development</a></li><li><a href="blogs.html?category=UX%2FUI" class="transition hover:text-cyan-300">UX/UI Design</a></li><li><a href="blogs.html?category=Digital+Tools" class="transition hover:text-cyan-300">Digital Tools</a></li></ul></div>
+        <div><h3 class="text-xs font-extrabold uppercase tracking-[0.18em] text-white">Company</h3><ul class="mt-5 space-y-3 text-sm"><li><a href="#" class="transition hover:text-cyan-300">About</a></li><li><a href="#" class="transition hover:text-cyan-300">Write for us</a></li><li><a href="#" class="transition hover:text-cyan-300">Contact</a></li><li><a href="#" class="transition hover:text-cyan-300">Privacy</a></li></ul></div>
+      </div>
+      <div class="mt-12 flex flex-col gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"><p>&copy; 2026 Signal &amp; Craft. All rights reserved.</p><p>Made with care for curious minds.</p></div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm" data-search-close aria-hidden="true"></div>
+    <div class="relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+      <div class="flex items-center gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+        <span class="text-xl text-slate-400" aria-hidden="true">⌕</span>
+        <label id="search-modal-title" for="global-search-input" class="sr-only">Search Signal and Craft</label>
+        <input id="global-search-input" type="search" autocomplete="off" placeholder="Search articles, topics, or authors…" class="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-slate-950 outline-none placeholder:text-slate-400 dark:text-white">
+        <button type="button" data-search-close class="rounded-lg border border-slate-200 px-2 py-1 text-xs font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white" aria-label="Close search">Esc</button>
+      </div>
+      <div class="max-h-[65vh] overflow-y-auto p-3 sm:p-4">
+        <p class="px-2 pb-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Suggested reading</p>
+        <div id="global-search-results" class="space-y-2">
+          <a href="blog-detail.html" data-search-card data-title="Designing AI Interfaces People Can Actually Trust" data-category="UX/UI AI Design" data-excerpt="Transparent and controllable AI product experiences" class="flex gap-3 rounded-xl p-3 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:hover:bg-slate-800">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=160&amp;q=75" alt="" width="64" height="64" loading="lazy" class="h-16 w-16 rounded-lg object-cover" aria-hidden="true"><span class="min-w-0"><span class="text-[10px] font-extrabold uppercase tracking-widest text-violet-700 dark:text-violet-300">UX/UI</span><span class="mt-1 block text-sm font-bold leading-5 text-slate-950 dark:text-white">Designing AI Interfaces People Can Actually Trust</span></span>
+          </a>
+          <a href="blog-detail.html" data-search-card data-title="The Quiet Shift from Chatbots to AI Workflows" data-category="Artificial Intelligence" data-excerpt="How product teams are building reliable multi-step AI systems" class="flex gap-3 rounded-xl p-3 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:hover:bg-slate-800">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=160&amp;q=75" alt="" width="64" height="64" loading="lazy" class="h-16 w-16 rounded-lg object-cover" aria-hidden="true"><span class="min-w-0"><span class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">AI</span><span class="mt-1 block text-sm font-bold leading-5 text-slate-950 dark:text-white">The Quiet Shift from Chatbots to AI Workflows</span></span>
+          </a>
+          <a href="blog-detail.html" data-search-card data-title="Build Faster Websites Without Sacrificing the Details" data-category="Web Development Tutorial" data-excerpt="A practical performance workflow for modern front-end teams" class="flex gap-3 rounded-xl p-3 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:hover:bg-slate-800">
+            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&amp;fit=crop&amp;w=160&amp;q=75" alt="" width="64" height="64" loading="lazy" class="h-16 w-16 rounded-lg object-cover" aria-hidden="true"><span class="min-w-0"><span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-700 dark:text-blue-300">Development</span><span class="mt-1 block text-sm font-bold leading-5 text-slate-950 dark:text-white">Build Faster Websites Without Sacrificing the Details</span></span>
+          </a>
+        </div>
+        <p id="search-empty" class="hidden px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400">No articles match that search. Try a topic like “AI” or “design.”</p>
+      </div>
+      <div class="border-t border-slate-200 px-5 py-3 text-[10px] font-medium text-slate-400 dark:border-slate-700">Type to filter · Press Esc to close</div>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-[100] hidden -translate-x-1/2 rounded-full bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white shadow-xl dark:bg-cyan-300 dark:text-slate-950" role="status" aria-live="polite"></div>
+
+  <button id="back-to-top" type="button" class="fixed bottom-5 right-4 z-40 hidden h-11 w-11 place-items-center rounded-full bg-slate-950 text-lg font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 sm:right-6 dark:bg-cyan-300 dark:text-slate-950 dark:hover:bg-cyan-200 dark:focus:ring-offset-slate-950" aria-label="Back to top">↑</button>
+</body>
+</html>

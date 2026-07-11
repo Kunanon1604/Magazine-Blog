@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology Articles &amp; Guides | Signal &amp; Craft</title>
+  <meta name="description" content="Explore practical, deeply researched articles on artificial intelligence, web development, UX design, digital tools, and the technology shaping modern work.">
+  <meta name="keywords" content="AI articles, web development, UX design, UI design, technology tutorials, digital tools, online magazine">
+  <meta name="author" content="Signal &amp; Craft Editorial">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="canonical" href="https://signalandcraft.com/blogs.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Signal &amp; Craft">
+  <meta property="og:title" content="Technology Articles &amp; Guides | Signal &amp; Craft">
+  <meta property="og:description" content="Clear thinking and practical guidance for people building with technology.">
+  <meta property="og:url" content="https://signalandcraft.com/blogs.html">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+  <meta property="og:image:alt" content="A modern circuit board representing emerging technology">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Technology Articles &amp; Guides | Signal &amp; Craft">
+  <meta name="twitter:description" content="Clear thinking and practical guidance for people building with technology.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: "#f0fdfa",
+              100: "#ccfbf1",
+              500: "#14b8a6",
+              600: "#0d9488",
+              700: "#0f766e",
+              800: "#115e59",
+              900: "#134e4a"
+            },
+            ink: "#0f172a"
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 18px 50px -24px rgba(15, 23, 42, 0.24)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-padding-top: 7rem; }
+    body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    :focus-visible { outline: 3px solid rgba(20, 184, 166, 0.45); outline-offset: 3px; }
+    [data-category-filter].is-active { border-color: #0f172a !important; background: #0f172a !important; color: #fff !important; }
+    .dark [data-category-filter].is-active { border-color: #f8fafc !important; background: #f8fafc !important; color: #0f172a !important; }
+    [data-bookmark].is-bookmarked { color: #0f766e !important; }
+  </style>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Signal & Craft Articles",
+      "url": "https://signalandcraft.com/blogs.html",
+      "description": "Practical articles about artificial intelligence, web development, product design, tutorials, and digital tools.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Signal & Craft",
+        "url": "https://signalandcraft.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Signal & Craft"
+      }
+    }
+  </script>
+  <script src="script.js" defer></script>
+</head>
+
+<body class="min-w-[320px] overflow-x-hidden bg-slate-50 text-slate-700 antialiased selection:bg-teal-200 selection:text-teal-950 dark:bg-slate-950 dark:text-slate-300">
+  <a href="#main-content" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-slate-950 px-4 py-3 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0 dark:bg-white dark:text-slate-950">
+    Skip to main content
+  </a>
+
+  <!-- Announcement -->
+  <aside id="announcement-bar" aria-label="Announcement" class="relative z-50 bg-slate-950 text-white dark:bg-teal-950">
+    <div class="mx-auto flex max-w-7xl items-center justify-center gap-3 px-12 py-2.5 text-center text-xs font-medium sm:text-sm">
+      <span class="hidden rounded-full bg-teal-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-teal-200 sm:inline">New</span>
+      <p>Our 2026 AI Product Playbook is here. <a href="blog-detail.html" class="font-semibold text-teal-300 underline decoration-teal-500/60 underline-offset-4 hover:text-white">Read the field guide</a></p>
+    </div>
+    <button id="dismiss-announcement" type="button" aria-label="Dismiss announcement" class="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-slate-300 transition hover:bg-white/10 hover:text-white">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </aside>
+
+  <!-- Header -->
+  <header id="site-header" class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl transition-shadow dark:border-slate-800 dark:bg-slate-950/90">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="group flex shrink-0 items-center gap-2.5" aria-label="Signal and Craft home">
+        <span class="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-teal-500 to-violet-600 text-white shadow-md shadow-teal-700/15 transition-transform group-hover:-rotate-3 group-hover:scale-105">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 15.5A7 7 0 0 1 15.5 5M8 19a11 11 0 0 1 11-11"/><circle cx="17" cy="17" r="2"/></svg>
+        </span>
+        <span class="text-[17px] font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-lg">Signal <span class="text-teal-700 dark:text-teal-400">&amp;</span> Craft</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden items-center gap-7 lg:flex">
+        <a href="index.html" class="text-sm font-medium text-slate-600 transition hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400">Home</a>
+        <a href="blogs.html" aria-current="page" class="relative text-sm font-semibold text-slate-950 after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-teal-600 dark:text-white">Articles</a>
+        <a href="blogs.html?category=ai" class="text-sm font-medium text-slate-600 transition hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400">AI</a>
+        <a href="blogs.html?category=development" class="text-sm font-medium text-slate-600 transition hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400">Development</a>
+        <a href="blogs.html?category=design" class="text-sm font-medium text-slate-600 transition hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400">Design</a>
+        <a href="blogs.html?category=tools" class="text-sm font-medium text-slate-600 transition hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400">Tools</a>
+      </nav>
+
+      <div class="flex items-center gap-1 sm:gap-2">
+        <button type="button" data-search-open aria-label="Open search" class="grid size-10 place-items-center rounded-xl text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+        <button type="button" data-theme-toggle aria-label="Switch color theme" class="grid size-10 place-items-center rounded-xl text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+          <span data-theme-icon aria-hidden="true">
+            <svg data-theme-moon viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+            <svg data-theme-sun viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          </span>
+        </button>
+        <a href="#newsletter" class="hidden rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-500 sm:inline-flex">Subscribe</a>
+        <button id="mobile-menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu" class="grid size-10 place-items-center rounded-xl text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 lg:hidden">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden border-t border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-slate-950 lg:hidden">
+      <div class="mx-auto grid max-w-7xl gap-1">
+        <a href="index.html" class="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900">Home</a>
+        <a href="blogs.html" aria-current="page" class="rounded-xl bg-teal-50 px-4 py-3 text-sm font-semibold text-teal-800 dark:bg-teal-950 dark:text-teal-300">All Articles</a>
+        <a href="blogs.html?category=ai" class="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900">Artificial Intelligence</a>
+        <a href="blogs.html?category=development" class="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900">Development</a>
+        <a href="blogs.html?category=design" class="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900">UX &amp; Design</a>
+        <a href="blogs.html?category=tools" class="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900">Digital Tools</a>
+        <a href="#newsletter" class="mt-2 rounded-xl bg-slate-950 px-4 py-3 text-center text-sm font-semibold text-white dark:bg-teal-600">Join the newsletter</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Page introduction -->
+    <section class="relative isolate overflow-hidden border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <div aria-hidden="true" class="absolute -right-28 -top-36 -z-10 size-[26rem] rounded-full bg-teal-200/40 blur-3xl dark:bg-teal-900/20"></div>
+      <div aria-hidden="true" class="absolute -bottom-48 left-1/3 -z-10 size-80 rounded-full bg-violet-200/40 blur-3xl dark:bg-violet-950/30"></div>
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <nav aria-label="Breadcrumb" class="mb-7 flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <a href="index.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">Home</a>
+          <svg aria-hidden="true" viewBox="0 0 20 20" class="size-3.5" fill="currentColor"><path d="m7.5 4 6 6-6 6-1.2-1.2 4.8-4.8-4.8-4.8L7.5 4Z"/></svg>
+          <span aria-current="page" class="text-slate-800 dark:text-slate-200">Articles</span>
+        </nav>
+        <div class="max-w-3xl">
+          <p class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-teal-700 dark:text-teal-400">
+            <span class="h-px w-8 bg-teal-600"></span>
+            The Signal Library
+          </p>
+          <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">Ideas for people building what’s next.</h1>
+          <p class="mt-6 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-300 sm:text-lg">Research-backed perspectives, practical tutorials, and honest field notes on AI, software, design, and the tools changing how we work.</p>
+        </div>
+        <dl class="mt-9 flex flex-wrap gap-x-8 gap-y-3 border-t border-slate-200/80 pt-6 text-sm dark:border-slate-800">
+          <div class="flex items-baseline gap-2"><dt class="text-slate-500 dark:text-slate-400">Published</dt><dd class="font-bold text-slate-950 dark:text-white">128 guides</dd></div>
+          <div class="flex items-baseline gap-2"><dt class="text-slate-500 dark:text-slate-400">Contributors</dt><dd class="font-bold text-slate-950 dark:text-white">24 practitioners</dd></div>
+          <div class="flex items-baseline gap-2"><dt class="text-slate-500 dark:text-slate-400">Updated</dt><dd class="font-bold text-slate-950 dark:text-white">Weekly</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Filters and article archive -->
+    <section aria-labelledby="articles-heading" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <h2 id="articles-heading" class="sr-only">Browse all articles</h2>
+
+      <div class="mb-8 rounded-3xl border border-slate-200 bg-white p-4 shadow-soft dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+        <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_180px_160px]">
+          <label class="relative block">
+            <span class="sr-only">Search articles</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="article-search" type="search" autocomplete="off" placeholder="Search by topic, title, or keyword…" class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 pl-12 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-teal-500 dark:focus:bg-slate-950">
+          </label>
+          <label class="relative block">
+            <span class="sr-only">Filter by category</span>
+            <select id="category-filter" class="h-12 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 px-4 pr-10 text-sm font-medium text-slate-700 transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:focus:border-teal-500">
+              <option value="all">All categories</option>
+              <option value="ai">Artificial Intelligence</option>
+              <option value="development">Development</option>
+              <option value="design">UX &amp; Design</option>
+              <option value="tutorials">Tutorials</option>
+              <option value="tools">Digital Tools</option>
+              <option value="security">Security</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 20 20" class="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" fill="currentColor"><path d="m5.5 7.5 4.5 4.5 4.5-4.5 1.2 1.2-5.7 5.7-5.7-5.7 1.2-1.2Z"/></svg>
+          </label>
+          <label class="relative block">
+            <span class="sr-only">Sort articles</span>
+            <select id="sort-filter" class="h-12 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 px-4 pr-10 text-sm font-medium text-slate-700 transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:focus:border-teal-500">
+              <option value="latest">Latest</option>
+              <option value="popular">Popular</option>
+              <option value="oldest">Oldest</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 20 20" class="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" fill="currentColor"><path d="m5.5 7.5 4.5 4.5 4.5-4.5 1.2 1.2-5.7 5.7-5.7-5.7 1.2-1.2Z"/></svg>
+          </label>
+        </div>
+
+        <div class="no-scrollbar mt-4 flex max-w-full items-center gap-2 overflow-x-auto pb-1" aria-label="Quick category filters">
+          <span class="mr-1 shrink-0 text-xs font-semibold text-slate-500 dark:text-slate-400">Explore:</span>
+          <button type="button" data-category-filter="all" aria-pressed="true" class="shrink-0 rounded-full bg-slate-950 px-4 py-2 text-xs font-semibold text-white transition hover:bg-teal-700 dark:bg-white dark:text-slate-950">All topics</button>
+          <button type="button" data-category-filter="ai" aria-pressed="false" class="shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-teal-300 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-700 dark:hover:text-teal-400">AI</button>
+          <button type="button" data-category-filter="development" aria-pressed="false" class="shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-teal-300 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-700 dark:hover:text-teal-400">Development</button>
+          <button type="button" data-category-filter="design" aria-pressed="false" class="shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-teal-300 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-700 dark:hover:text-teal-400">UX &amp; Design</button>
+          <button type="button" data-category-filter="tutorials" aria-pressed="false" class="shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-teal-300 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-700 dark:hover:text-teal-400">Tutorials</button>
+          <button type="button" data-category-filter="tools" aria-pressed="false" class="shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-teal-300 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-700 dark:hover:text-teal-400">Tools</button>
+          <button type="button" data-category-filter="security" aria-pressed="false" class="shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-teal-300 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-700 dark:hover:text-teal-400">Security</button>
+        </div>
+      </div>
+
+      <div class="grid items-start gap-10 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-9">
+          <div class="mb-5 flex items-center justify-between gap-4">
+            <p id="results-count" class="text-sm text-slate-500 dark:text-slate-400" aria-live="polite"><strong class="font-semibold text-slate-950 dark:text-white">12</strong> articles found</p>
+            <p class="hidden items-center gap-2 text-xs font-medium text-slate-400 sm:flex">
+              <span class="size-1.5 rounded-full bg-emerald-500"></span>
+              Freshly updated this week
+            </p>
+          </div>
+
+          <div id="articles-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <!-- Article 1 -->
+            <article data-article-card data-search-card data-title="How Small Language Models Are Reshaping On-Device AI" data-category="ai" data-date="2026-07-08" data-popularity="98" data-excerpt="Smaller models are moving useful intelligence from the cloud to everyday devices with faster private experiences." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Detailed view of an electronic circuit board and processor" width="900" height="563" fetchpriority="high" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-800 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-teal-300">Artificial Intelligence</span>
+                <button type="button" data-bookmark data-article-id="small-language-models" aria-label="Bookmark How Small Language Models Are Reshaping On-Device AI" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-07-08" class="mb-3 text-xs font-medium text-slate-400">July 8, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">How Small Language Models Are Reshaping On-Device AI</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Smaller, specialized models are moving useful intelligence from the cloud to everyday devices—with faster, more private experiences.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Maya Chen" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Maya Chen</p><p class="text-[11px] text-slate-400">8 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article data-article-card data-search-card data-title="A Practical Guide to Designing AI Features People Trust" data-category="design" data-date="2026-07-05" data-popularity="95" data-excerpt="A framework for making automated product experiences clear controllable and honest about uncertainty." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Product design team discussing ideas around a table" width="900" height="563" loading="eager" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-violet-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-violet-300">UX &amp; Design</span>
+                <button type="button" data-bookmark data-article-id="designing-trustworthy-ai" aria-label="Bookmark A Practical Guide to Designing AI Features People Trust" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-07-05" class="mb-3 text-xs font-medium text-slate-400">July 5, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">A Practical Guide to Designing AI Features People Trust</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">A grounded framework for making automated experiences clear, controllable, and honest about uncertainty.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Julian Foster" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Julian Foster</p><p class="text-[11px] text-slate-400">11 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article data-article-card data-search-card data-title="The Web Platform in 2026: APIs Worth Using Now" data-category="development" data-date="2026-07-01" data-popularity="93" data-excerpt="A concise tour of stable browser capabilities that can replace heavier dependencies in modern applications." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="JavaScript source code displayed on a large monitor" width="900" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-blue-300">Development</span>
+                <button type="button" data-bookmark data-article-id="web-platform-2026" aria-label="Bookmark The Web Platform in 2026: APIs Worth Using Now" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-07-01" class="mb-3 text-xs font-medium text-slate-400">July 1, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">The Web Platform in 2026: APIs Worth Using Now</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">A concise tour of stable browser capabilities that can replace heavier dependencies in modern applications.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Lena Ortiz" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Lena Ortiz</p><p class="text-[11px] text-slate-400">7 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article data-article-card data-search-card data-title="Build a Production-Ready RAG Pipeline Without the Mystery" data-category="tutorials" data-date="2026-06-27" data-popularity="97" data-excerpt="An end-to-end retrieval augmented generation tutorial with chunking evaluation observability and failure handling." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Developer working with code across two computer screens" width="900" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-amber-300">Tutorials</span>
+                <button type="button" data-bookmark data-article-id="production-rag-pipeline" aria-label="Bookmark Build a Production-Ready RAG Pipeline Without the Mystery" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-06-27" class="mb-3 text-xs font-medium text-slate-400">June 27, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">Build a Production-Ready RAG Pipeline Without the Mystery</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">An end-to-end walkthrough covering chunking, retrieval, evaluation, observability, and graceful failure handling.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Theo Grant" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Theo Grant</p><p class="text-[11px] text-slate-400">16 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 5 -->
+            <article data-article-card data-search-card data-title="Design Tokens That Survive a Multi-Brand Product" data-category="design" data-date="2026-06-22" data-popularity="86" data-excerpt="How to structure semantic tokens governance and documentation so a design system can scale across brands." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Designer arranging interface components on a laptop" width="900" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-violet-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-violet-300">UX &amp; Design</span>
+                <button type="button" data-bookmark data-article-id="multi-brand-design-tokens" aria-label="Bookmark Design Tokens That Survive a Multi-Brand Product" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-06-22" class="mb-3 text-xs font-medium text-slate-400">June 22, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">Design Tokens That Survive a Multi-Brand Product</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">How to structure semantic tokens, governance, and documentation so a design system can grow without becoming brittle.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Priya Shah" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Priya Shah</p><p class="text-[11px] text-slate-400">10 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 6 -->
+            <article data-article-card data-search-card data-title="Twelve Browser DevTools Workflows That Save Hours" data-category="tools" data-date="2026-06-18" data-popularity="91" data-excerpt="High-leverage debugging performance accessibility and network workflows hidden inside modern browser developer tools." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Laptop showing a web development workspace beside a notebook" width="900" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-emerald-300">Digital Tools</span>
+                <button type="button" data-bookmark data-article-id="browser-devtools-workflows" aria-label="Bookmark Twelve Browser DevTools Workflows That Save Hours" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-06-18" class="mb-3 text-xs font-medium text-slate-400">June 18, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">Twelve Browser DevTools Workflows That Save Hours</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">High-leverage debugging, performance, accessibility, and network workflows hiding inside your browser.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Noah Williams" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Noah Williams</p><p class="text-[11px] text-slate-400">9 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 7 -->
+            <article data-article-card data-search-card data-title="What Passkeys Change for Product Teams" data-category="security" data-date="2026-06-12" data-popularity="88" data-excerpt="A product-focused explanation of passkey enrollment recovery device sync and the edge cases teams need to design." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Digital security lock hovering above a connected device" width="900" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-rose-300">Security</span>
+                <button type="button" data-bookmark data-article-id="passkeys-product-teams" aria-label="Bookmark What Passkeys Change for Product Teams" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-06-12" class="mb-3 text-xs font-medium text-slate-400">June 12, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">What Passkeys Change for Product Teams</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">A product-focused guide to enrollment, recovery, device sync, and the edge cases your team needs to design.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Simone Brooks" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Simone Brooks</p><p class="text-[11px] text-slate-400">6 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 8 -->
+            <article data-article-card data-search-card data-title="The Quiet Return of Server-Rendered Interfaces" data-category="development" data-date="2026-06-06" data-popularity="84" data-excerpt="Why teams are reconsidering server rendering progressive enhancement and simpler delivery for content-heavy products." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Rows of illuminated servers in a modern data center" width="900" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-blue-300">Development</span>
+                <button type="button" data-bookmark data-article-id="server-rendered-interfaces" aria-label="Bookmark The Quiet Return of Server-Rendered Interfaces" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-06-06" class="mb-3 text-xs font-medium text-slate-400">June 6, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">The Quiet Return of Server-Rendered Interfaces</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Why teams are reconsidering server rendering, progressive enhancement, and simpler delivery for content-heavy products.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Elena Park" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Elena Park</p><p class="text-[11px] text-slate-400">8 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 9 -->
+            <article data-article-card data-search-card data-title="Prompt Evaluation: A Repeatable System for Better Outputs" data-category="ai" data-date="2026-05-29" data-popularity="96" data-excerpt="Move beyond prompt intuition with representative test cases scoring rubrics regression checks and human review." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Abstract artificial intelligence face with glowing data patterns" width="900" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-800 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-teal-300">Artificial Intelligence</span>
+                <button type="button" data-bookmark data-article-id="prompt-evaluation-system" aria-label="Bookmark Prompt Evaluation: A Repeatable System for Better Outputs" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-05-29" class="mb-3 text-xs font-medium text-slate-400">May 29, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">Prompt Evaluation: A Repeatable System for Better Outputs</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Move beyond prompt intuition with representative test cases, scoring rubrics, regression checks, and human review.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Marcus Reed" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Marcus Reed</p><p class="text-[11px] text-slate-400">12 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 10 -->
+            <article data-article-card data-search-card data-title="Accessible Data Visualization Beyond Color Contrast" data-category="design" data-date="2026-05-21" data-popularity="82" data-excerpt="Design charts that remain understandable with structure labels summaries keyboard access and thoughtful alternatives." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Analytics dashboard with charts displayed on a laptop" width="900" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-violet-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-violet-300">UX &amp; Design</span>
+                <button type="button" data-bookmark data-article-id="accessible-data-visualization" aria-label="Bookmark Accessible Data Visualization Beyond Color Contrast" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-05-21" class="mb-3 text-xs font-medium text-slate-400">May 21, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">Accessible Data Visualization Beyond Color Contrast</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Design charts that remain understandable through structure, labels, summaries, keyboard access, and useful alternatives.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Amara Bell" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Amara Bell</p><p class="text-[11px] text-slate-400">9 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 11 -->
+            <article data-article-card data-search-card data-title="Choosing the Right Local-First Database for Your App" data-category="development" data-date="2026-05-13" data-popularity="90" data-excerpt="A decision guide to sync models conflict resolution offline behavior security and operational tradeoffs." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Blue-lit database server racks in a data center" width="900" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-blue-300">Development</span>
+                <button type="button" data-bookmark data-article-id="local-first-database" aria-label="Bookmark Choosing the Right Local-First Database for Your App" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-05-13" class="mb-3 text-xs font-medium text-slate-400">May 13, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">Choosing the Right Local-First Database for Your App</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">A decision guide to sync models, conflict resolution, offline behavior, security, and operational tradeoffs.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Daniel Kim" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Daniel Kim</p><p class="text-[11px] text-slate-400">13 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 12 -->
+            <article data-article-card data-search-card data-title="Automating the Boring Parts of a Design Handoff" data-category="tools" data-date="2026-05-04" data-popularity="79" data-excerpt="A pragmatic automation workflow that keeps specs assets tokens and implementation notes aligned without extra meetings." class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Colorful user interface mockups on a designer's screen" width="900" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]">
+                <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-emerald-300">Digital Tools</span>
+                <button type="button" data-bookmark data-article-id="automating-design-handoff" aria-label="Bookmark Automating the Boring Parts of a Design Handoff" aria-pressed="false" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow-sm backdrop-blur transition hover:text-teal-700 dark:bg-slate-950/90 dark:text-slate-300 dark:hover:text-teal-400">
+                  <svg data-bookmark-icon aria-hidden="true" viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <time datetime="2026-05-04" class="mb-3 text-xs font-medium text-slate-400">May 4, 2026</time>
+                <h3 class="text-xl font-bold leading-snug tracking-[-0.02em] text-slate-950 dark:text-white"><a href="blog-detail.html" class="transition hover:text-teal-700 dark:hover:text-teal-400">Automating the Boring Parts of a Design Handoff</a></h3>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">A pragmatic workflow that keeps specs, assets, tokens, and implementation notes aligned—without adding another meeting.</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&amp;fit=crop&amp;w=96&amp;q=80" alt="Portrait of author Lucas Martin" width="36" height="36" class="size-9 rounded-full object-cover" loading="lazy">
+                    <div class="min-w-0"><p class="truncate text-xs font-semibold text-slate-900 dark:text-white">Lucas Martin</p><p class="text-[11px] text-slate-400">7 min read</p></div>
+                  </div>
+                  <span class="text-slate-300 transition group-hover:translate-x-1 group-hover:text-teal-600 dark:text-slate-600 dark:group-hover:text-teal-400" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty state -->
+          <div id="empty-state" hidden class="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
+            <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8.5 11h5"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-slate-950 dark:text-white">No matching articles</h3>
+            <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">Try a broader search term or clear the active category to see more stories.</p>
+            <button type="button" data-clear-filters class="mt-6 rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-500">Clear all filters</button>
+          </div>
+
+          <div class="mt-9 flex justify-center">
+            <button id="load-more" type="button" class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-500 hover:text-teal-700 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-teal-600 dark:hover:text-teal-400">
+              <span id="load-more-label">Load more articles</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" class="size-4 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v12m-5-5 5 5 5-5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside aria-label="Article discovery" class="min-w-0 space-y-6 lg:sticky lg:top-28 lg:col-span-3">
+          <section aria-labelledby="sidebar-categories" class="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div class="mb-4 flex items-center justify-between">
+              <h2 id="sidebar-categories" class="font-bold tracking-tight text-slate-950 dark:text-white">Browse topics</h2>
+              <span class="text-xs font-semibold text-teal-700 dark:text-teal-400">128 total</span>
+            </div>
+            <ul class="space-y-1.5">
+              <li><button type="button" data-category-filter="ai" class="group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition hover:bg-teal-50 hover:text-teal-800 dark:text-slate-300 dark:hover:bg-teal-950/60 dark:hover:text-teal-300"><span>Artificial Intelligence</span><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500 group-hover:bg-white dark:bg-slate-800 dark:text-slate-400 dark:group-hover:bg-slate-900">32</span></button></li>
+              <li><button type="button" data-category-filter="development" class="group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition hover:bg-teal-50 hover:text-teal-800 dark:text-slate-300 dark:hover:bg-teal-950/60 dark:hover:text-teal-300"><span>Development</span><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500 group-hover:bg-white dark:bg-slate-800 dark:text-slate-400 dark:group-hover:bg-slate-900">29</span></button></li>
+              <li><button type="button" data-category-filter="design" class="group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition hover:bg-teal-50 hover:text-teal-800 dark:text-slate-300 dark:hover:bg-teal-950/60 dark:hover:text-teal-300"><span>UX &amp; Design</span><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500 group-hover:bg-white dark:bg-slate-800 dark:text-slate-400 dark:group-hover:bg-slate-900">24</span></button></li>
+              <li><button type="button" data-category-filter="tutorials" class="group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition hover:bg-teal-50 hover:text-teal-800 dark:text-slate-300 dark:hover:bg-teal-950/60 dark:hover:text-teal-300"><span>Tutorials</span><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500 group-hover:bg-white dark:bg-slate-800 dark:text-slate-400 dark:group-hover:bg-slate-900">21</span></button></li>
+              <li><button type="button" data-category-filter="tools" class="group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition hover:bg-teal-50 hover:text-teal-800 dark:text-slate-300 dark:hover:bg-teal-950/60 dark:hover:text-teal-300"><span>Digital Tools</span><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500 group-hover:bg-white dark:bg-slate-800 dark:text-slate-400 dark:group-hover:bg-slate-900">14</span></button></li>
+              <li><button type="button" data-category-filter="security" class="group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition hover:bg-teal-50 hover:text-teal-800 dark:text-slate-300 dark:hover:bg-teal-950/60 dark:hover:text-teal-300"><span>Security</span><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500 group-hover:bg-white dark:bg-slate-800 dark:text-slate-400 dark:group-hover:bg-slate-900">8</span></button></li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="popular-heading" class="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <h2 id="popular-heading" class="mb-5 font-bold tracking-tight text-slate-950 dark:text-white">Popular this week</h2>
+            <ol class="space-y-5">
+              <li class="group flex gap-3">
+                <span class="text-2xl font-extrabold leading-none text-slate-200 dark:text-slate-700">01</span>
+                <div><a href="blog-detail.html" class="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 transition hover:text-teal-700 dark:text-white dark:hover:text-teal-400">How Small Language Models Are Reshaping On-Device AI</a><p class="mt-1.5 text-[11px] text-slate-400">8 min read · AI</p></div>
+              </li>
+              <li class="group flex gap-3">
+                <span class="text-2xl font-extrabold leading-none text-slate-200 dark:text-slate-700">02</span>
+                <div><a href="blog-detail.html" class="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 transition hover:text-teal-700 dark:text-white dark:hover:text-teal-400">Build a Production-Ready RAG Pipeline Without the Mystery</a><p class="mt-1.5 text-[11px] text-slate-400">16 min read · Tutorial</p></div>
+              </li>
+              <li class="group flex gap-3">
+                <span class="text-2xl font-extrabold leading-none text-slate-200 dark:text-slate-700">03</span>
+                <div><a href="blog-detail.html" class="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 transition hover:text-teal-700 dark:text-white dark:hover:text-teal-400">Prompt Evaluation: A Repeatable System for Better Outputs</a><p class="mt-1.5 text-[11px] text-slate-400">12 min read · AI</p></div>
+              </li>
+              <li class="group flex gap-3">
+                <span class="text-2xl font-extrabold leading-none text-slate-200 dark:text-slate-700">04</span>
+                <div><a href="blog-detail.html" class="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 transition hover:text-teal-700 dark:text-white dark:hover:text-teal-400">Twelve Browser DevTools Workflows That Save Hours</a><p class="mt-1.5 text-[11px] text-slate-400">9 min read · Tools</p></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 p-6 text-white shadow-soft">
+            <span class="inline-flex rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-teal-200">Editor’s note</span>
+            <p class="mt-4 text-lg font-bold leading-snug">The best technology writing starts with the problem, not the product.</p>
+            <p class="mt-3 text-xs leading-5 text-slate-300">We test ideas with working teams, then publish what holds up.</p>
+            <a href="#newsletter" class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-teal-300 transition hover:text-white">Meet us in your inbox <span aria-hidden="true">→</span></a>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" aria-labelledby="newsletter-heading" class="border-y border-slate-200 bg-white px-4 py-14 dark:border-slate-800 dark:bg-slate-900 sm:px-6 sm:py-20 lg:px-8">
+      <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-slate-950 px-6 py-10 text-white shadow-soft sm:px-10 sm:py-12 lg:px-14">
+        <div aria-hidden="true" class="absolute -right-20 -top-28 size-80 rounded-full bg-teal-500/20 blur-3xl"></div>
+        <div aria-hidden="true" class="absolute -bottom-32 left-1/3 size-72 rounded-full bg-violet-600/20 blur-3xl"></div>
+        <div class="relative grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.75fr)]">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-300">The Signal, every Thursday</p>
+            <h2 id="newsletter-heading" class="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">One useful idea for your next build.</h2>
+            <p class="mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">Join 18,000+ designers, developers, and product leaders. No trend-chasing, no inbox clutter—just practical perspective.</p>
+          </div>
+          <form data-newsletter-form class="w-full" novalidate>
+            <label for="newsletter-email" class="mb-2 block text-xs font-semibold text-slate-300">Work email address</label>
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <input id="newsletter-email" data-newsletter-email name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@company.com" class="h-12 min-w-0 flex-1 rounded-xl border border-white/15 bg-white/10 px-4 text-sm text-white placeholder:text-slate-400 transition focus:border-teal-400 focus:bg-white/15 focus:ring-4 focus:ring-teal-400/15">
+              <button type="submit" class="h-12 shrink-0 rounded-xl bg-teal-500 px-5 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-teal-300">Subscribe free</button>
+            </div>
+            <p data-newsletter-message data-form-message id="newsletter-message" class="mt-2 min-h-5 text-xs text-slate-400" aria-live="polite">Free forever. Unsubscribe whenever you like.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+      <div class="grid gap-10 border-b border-slate-800 pb-10 sm:grid-cols-2 lg:grid-cols-12">
+        <div class="sm:col-span-2 lg:col-span-5">
+          <a href="index.html" class="inline-flex items-center gap-2.5 text-white">
+            <span class="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-teal-500 to-violet-600">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 15.5A7 7 0 0 1 15.5 5M8 19a11 11 0 0 1 11-11"/><circle cx="17" cy="17" r="2"/></svg>
+            </span>
+            <span class="text-lg font-extrabold tracking-tight">Signal <span class="text-teal-400">&amp;</span> Craft</span>
+          </a>
+          <p class="mt-4 max-w-sm text-sm leading-6 text-slate-400">An independent technology publication for curious people who design, build, and lead digital products.</p>
+          <div class="mt-5 flex gap-2">
+            <a href="#" aria-label="Signal and Craft on X" class="grid size-9 place-items-center rounded-lg border border-slate-800 text-sm font-bold transition hover:border-teal-600 hover:text-teal-300">X</a>
+            <a href="#" aria-label="Signal and Craft on LinkedIn" class="grid size-9 place-items-center rounded-lg border border-slate-800 text-xs font-bold transition hover:border-teal-600 hover:text-teal-300">in</a>
+            <a href="#" aria-label="Signal and Craft RSS feed" class="grid size-9 place-items-center rounded-lg border border-slate-800 transition hover:border-teal-600 hover:text-teal-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="1"/><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/></svg>
+            </a>
+          </div>
+        </div>
+        <nav aria-label="Topic links" class="lg:col-span-2">
+          <h2 class="text-xs font-bold uppercase tracking-widest text-white">Topics</h2>
+          <ul class="mt-4 space-y-3 text-sm text-slate-400">
+            <li><a href="blogs.html?category=ai" class="transition hover:text-teal-300">Artificial Intelligence</a></li>
+            <li><a href="blogs.html?category=development" class="transition hover:text-teal-300">Development</a></li>
+            <li><a href="blogs.html?category=design" class="transition hover:text-teal-300">UX &amp; Design</a></li>
+            <li><a href="blogs.html?category=tools" class="transition hover:text-teal-300">Digital Tools</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Publication links" class="lg:col-span-2">
+          <h2 class="text-xs font-bold uppercase tracking-widest text-white">Publication</h2>
+          <ul class="mt-4 space-y-3 text-sm text-slate-400">
+            <li><a href="blogs.html" class="transition hover:text-teal-300">All articles</a></li>
+            <li><a href="#" class="transition hover:text-teal-300">About us</a></li>
+            <li><a href="#" class="transition hover:text-teal-300">Write for us</a></li>
+            <li><a href="#" class="transition hover:text-teal-300">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal links" class="lg:col-span-3">
+          <h2 class="text-xs font-bold uppercase tracking-widest text-white">Stay informed</h2>
+          <p class="mt-4 text-sm leading-6 text-slate-400">Independent analysis. Practical craft. Delivered weekly.</p>
+          <a href="#newsletter" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-300 transition hover:text-white">Get the newsletter <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <div class="flex flex-col gap-4 pt-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; 2026 Signal &amp; Craft. Built for thoughtful people.</p>
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="#" class="transition hover:text-slate-300">Privacy</a>
+          <a href="#" class="transition hover:text-slate-300">Terms</a>
+          <a href="#" class="transition hover:text-slate-300">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global search modal -->
+  <div id="search-modal" hidden aria-hidden="true" class="fixed inset-0 z-[80] flex items-start justify-center px-4 pt-[10vh] sm:pt-[14vh]" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <button id="search-modal-backdrop" data-search-close type="button" tabindex="-1" aria-label="Close search" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></button>
+    <div class="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+        <div>
+          <p id="search-modal-title" class="font-bold text-slate-950 dark:text-white">Search Signal &amp; Craft</p>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Find articles, tutorials, and field notes</p>
+        </div>
+        <button id="search-modal-close" data-search-close type="button" aria-label="Close search" class="grid size-9 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-950 dark:hover:bg-slate-800 dark:hover:text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="p-5">
+        <label class="relative block">
+          <span class="sr-only">Search all articles</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="global-search-input" type="search" autocomplete="off" placeholder="Try “design systems” or “local AI”…" class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 pl-12 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-white">
+        </label>
+        <div id="global-search-results" class="mt-4 max-h-[45vh] overflow-y-auto" aria-live="polite">
+          <p class="rounded-xl bg-slate-50 px-4 py-5 text-center text-sm text-slate-500 dark:bg-slate-950 dark:text-slate-400">Start typing to explore the library.</p>
+        </div>
+        <div class="mt-4 flex items-center justify-between text-[11px] text-slate-400">
+          <span>Press <kbd class="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-sans dark:border-slate-700 dark:bg-slate-800">Esc</kbd> to close</span>
+          <a href="blogs.html" class="font-semibold text-teal-700 hover:underline dark:text-teal-400">Browse all articles</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-30 grid size-11 translate-y-3 place-items-center opacity-0 pointer-events-none rounded-full bg-slate-950 text-white shadow-lg transition hover:-translate-y-1 hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-500">
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+</body>
+</html>
